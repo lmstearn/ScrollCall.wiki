@@ -1,6 +1,6 @@
 Welcome to the ScrollCall wiki!
 
-This is a Gui test program that demonstrates how controls and images are scrolled and sized.
+This is a basic Gui test program that demonstrates how controls and images are scrolled and sized.
 
 ## Features:
 * System scroll bars
@@ -20,10 +20,10 @@ primary monitor, so that if any part of ScrollCall is moved off-screen, a toolti
 
 The purpose of including the groupbox is merely to demonstrate fit for purpose. The groupbox frame is not visible, as to make it so, the controls must be resized and repositioned, so left as an exercise for the reader.
 Another exercise is to implement raster operations as per BitBlt and StretchBlt
-A horizontal bitmap flip is easily done with setlayout on the DC. https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-setlayout
+A horizontal bitmap flip is easily done with [SetLayout](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-setlayout) on the DC.
 Further, [PlgBlt](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-plgblt) can flip a device dependent bitmap on either axis.
-Else use https://docs.microsoft.com/en-us/windows/win32/api/gdiplusgraphics/nf-gdiplusgraphics-graphics-scaletransform
-Further development also directs to the processing of controls in other arrangements, which can significantly increase overheads in generation/
+Else use [ScaleTransform](https://docs.microsoft.com/en-us/windows/win32/api/gdiplusgraphics/nf-gdiplusgraphics-graphics-scaletransform)
+Further development also directs to the processing of controls in other arrangements, which can significantly increase overheads in generation.
 
 ## Wish:
 * Want an END_SCROLL event
