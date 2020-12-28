@@ -1,0 +1,44 @@
+Welcome to the ScrollCall wiki!
+
+This is a Gui test program that demonstrates how controls and images are scrolled and sized.
+
+## Features:
+* System scroll bars
+* Optional groupbox
+* Button to open images
+* Radio options for choice of scroll function
+* Checkbox to stretch rather than scroll the image
+* Label "_Paint Mult_" with UpDown and Buddy to increase the wait times of **WM_SIZE** and **WM_PAINT** during sizing
+* Right click for system snapshot of desktop.
+* Double-click to print the visible part of the client window to the DC (experimental)
+
+## Notes:
+For zero values of _Paint Mult_, we know there is a **WM_PAINT** for every **WM_SIZE**. For non zero values of Paint Mult, the debug program log outputs the frequency of each, noting that as _Paint Mult_ increases, the frequency of window invalidation increases, and the **WM_SIZE** hits decrease. The _Paint Mult_ variable has a dual purpose of both limiting _capCallFrmResize_ reset as well as the **WM_SIZE** timer period
+
+ScrollCall will check for a multi-monitor setup, but is tested with the primary monitor only. The painting of the images is directed to the
+primary monitor, so that if any part of ScrollCall is moved off-screen, a tooltip warns that part of the form will not be painted.
+
+The purpose of including the groupbox is merely to demonstrate fit for purpose. The groupbox frame is not visible, as to make it so, the controls must be resized and repositioned, so left as an exercise for the reader.
+Another exercise is to implement raster operations as per BitBlt and StretchBlt
+A horizontal bitmap flip is easily done with setlayout on the DC. https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-setlayout
+Further, [PlgBlt](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-plgblt) can flip a device dependent bitmap on either axis.
+Else use https://docs.microsoft.com/en-us/windows/win32/api/gdiplusgraphics/nf-gdiplusgraphics-graphics-scaletransform
+Further development also directs to the processing of controls in other arrangements, which can significantly increase overheads in generation/
+
+## Wish:
+* Want an END_SCROLL event
+
+## Issues to be logged: 
+* The double digits in the buddy control may arrange vertically in the sizing.
+* A 1 pixel seam occurs (rarely) on the RHS of controls after sizing an image, attributable to some kind of round-off error.
+* Changes in SetScrollInfo can cause controls/DC invalidation.
+
+## Related links:
+
+* https://www.codeproject.com/Articles/6029/Controlling-scrolling-with-the-API
+* https://github.com/stefankueng/BowPad/blob/main/ext/coolsb/coolscroll.cpp
+* https://stuff.mit.edu/afs/sipb/project/wine/src/wine-0.9.37/dlls/comctl32/tests/updown.c
+* https://www.codeproject.com/Articles/1042516/Custom-Controls-in-Win-API-Scrolling
+* https://docs.microsoft.com/en-us/windows/win32/wic/-wic-api windows imaging
+* https://www.autohotkey.com/boards/viewtopic.php?t=77668
+* Bitmap Headers: https://docs.microsoft.com/en-us/windows/win32/gdi/bitmap-header-types
