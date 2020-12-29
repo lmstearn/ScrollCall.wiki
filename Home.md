@@ -26,7 +26,8 @@ Else use [ScaleTransform](https://docs.microsoft.com/en-us/windows/win32/api/gdi
 Further development also directs to the processing of controls in other arrangements, which can significantly increase overheads in generation.
 
 ## Wish:
-* Want an END_SCROLL event
+* Want an END_SCROLL event.
+* Window invalidation in modal sizing loops to be included in Window policy setting.
 
 ## Issues to be logged: 
 * The double digits in the buddy control may arrange vertically in the sizing.
