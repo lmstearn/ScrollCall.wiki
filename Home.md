@@ -10,7 +10,8 @@ This is a basic Gui test program that demonstrates how controls and images are s
 * Checkbox to stretch rather than scroll the image
 * Label "_Paint Mult_" with UpDown and Buddy to increase the wait times of **WM_SIZE** and **WM_PAINT** during sizing
 * Right click for system snapshot of desktop.
-* Double-click to print the visible part of the client window to the DC (experimental)
+* Double-click to print the visible part of the client window to the DC (experimental).
+* ScrollCall temporarily changes SPI_SETDRAGFULLWINDOWS for the testing of the visual effects of dragging.
 
 ## Notes:
 For zero values of _Paint Mult_, we know there is a **WM_PAINT** for every **WM_SIZE**. For non zero values of Paint Mult, the debug program log outputs the frequency of each, noting that as _Paint Mult_ increases, the frequency of window invalidation increases, and the **WM_SIZE** hits decrease. The _Paint Mult_ variable has a dual purpose of both limiting _capCallFrmResize_ reset as well as the **WM_SIZE** timer period
@@ -27,12 +28,12 @@ Further development also directs to the processing of controls in other arrangem
 
 ## Wish:
 * Want an END_SCROLL event.
-* Window invalidation in modal sizing loops to be included in Window policy setting.
 
 ## Issues to be logged: 
 * The double digits in the buddy control may arrange vertically in the sizing.
 * A 1 pixel seam occurs (rarely) on the RHS of controls after sizing an image, attributable to some kind of round-off error.
-* Changes in SetScrollInfo can cause controls/DC invalidation.
+* Changes in SetScrollInfo may cause controls/DC invalidation, depending on class redraw styles.
+
 
 ## Related links:
 
