@@ -8,18 +8,21 @@ This is a basic Gui test program that demonstrates how controls and images are s
 * Button to open images
 * Radio options for choice of scroll function
 * Checkbox to stretch rather than scroll the image
-* Label "_Paint Mult_" with UpDown and Buddy to increase the wait times of **WM_SIZE** and **WM_PAINT** during sizing
-* Right click for system snapshot of view in default or monitor attached to desktopd.
+* Label "_Paint Mult_" with UpDown and Buddy to increase the wait times of **WM_SIZE** during sizing
+* Right click for system snapshot of view in default or monitor attached to desktop.
 * Double-click to print the visible part of the client window to the DC (experimental).
 * ScrollCall temporarily turns on SPI_SETDRAGFULLWINDOWS for the testing of the visual effects of dragging, turned off when quitting.
 
 ## Notes:
-For zero values of _Paint Mult_, we know there is a **WM_PAINT** for every **WM_SIZE**. For non zero values of Paint Mult, the debug program log outputs the frequency of each, noting that as _Paint Mult_ increases, the frequency of window invalidation increases, and the **WM_SIZE** hits decrease. The _Paint Mult_ variable has a dual purpose of both limiting _capCallFrmResize_ reset as well as the **WM_SIZE** timer period
+For zero values of _Paint Mult_, we know there is just about one **WM_PAINT** processed for every **WM_SIZE**. For non zero values of Paint Mult, the debug program log outputs the frequency of each, noting that as _Paint Mult_ increases, and the **WM_SIZE** hits decrease. For the sake of convenience, ( a cool term glossing over somewhat dubious programming practice), the _Paint Mult_ variable has a dual purpose of both limiting _capCallFrmResize_ reset and the **WM_SIZE** timer period.
+
+If the default gui of ScrollCall was to be created with CS_HREDRAW and CS_VREDRAW styles, the frequency of window invalidation will increase as _Paint Mult_ increases.
 
 ScrollCall will check for a multi-monitor setup, but is tested with the primary monitor only. The painting of the images is directed to the
 primary monitor, so that if any part of ScrollCall is moved off-screen, a tooltip warns that part of the form will not be painted.
 
-The purpose of including the groupbox is not only to demonstrate fit for purpose, but to show that it hides artifacts around the controls while sizing. The groupbox frame is not visible, as to make it so, the controls must be resized and repositioned, so left as an exercise for the reader.
+The purpose of including the groupbox is not only to demonstrate fit for purpose, but to show that it hides artifacts around the controls created during the sizing. The groupbox frame is not visible, as to make it so, the controls must be resized and repositioned, so left as an exercise for the reader.
+
 Another exercise is to implement raster operations as per BitBlt and StretchBlt, and a horizontal bitmap flip is easily coded with [SetLayout](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-setlayout) on the DC.
 Further, [PlgBlt](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-plgblt) can flip a device dependent bitmap on either axis.
 For rotations, use [ScaleTransform](https://docs.microsoft.com/en-us/windows/win32/api/gdiplusgraphics/nf-gdiplusgraphics-graphics-scaletransform)
