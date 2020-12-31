@@ -9,9 +9,9 @@ This is a basic Gui test program that demonstrates how controls and images are s
 * Radio options for choice of scroll function
 * Checkbox to stretch rather than scroll the image
 * Label "_Paint Mult_" with UpDown and Buddy to increase the wait times of **WM_SIZE** and **WM_PAINT** during sizing
-* Right click for system snapshot of desktop.
+* Right click for system snapshot of view in default or monitor attached to desktopd.
 * Double-click to print the visible part of the client window to the DC (experimental).
-* ScrollCall temporarily changes SPI_SETDRAGFULLWINDOWS for the testing of the visual effects of dragging.
+* ScrollCall temporarily turns on SPI_SETDRAGFULLWINDOWS for the testing of the visual effects of dragging, turned off when quitting.
 
 ## Notes:
 For zero values of _Paint Mult_, we know there is a **WM_PAINT** for every **WM_SIZE**. For non zero values of Paint Mult, the debug program log outputs the frequency of each, noting that as _Paint Mult_ increases, the frequency of window invalidation increases, and the **WM_SIZE** hits decrease. The _Paint Mult_ variable has a dual purpose of both limiting _capCallFrmResize_ reset as well as the **WM_SIZE** timer period
@@ -19,20 +19,21 @@ For zero values of _Paint Mult_, we know there is a **WM_PAINT** for every **WM_
 ScrollCall will check for a multi-monitor setup, but is tested with the primary monitor only. The painting of the images is directed to the
 primary monitor, so that if any part of ScrollCall is moved off-screen, a tooltip warns that part of the form will not be painted.
 
-The purpose of including the groupbox is merely to demonstrate fit for purpose. The groupbox frame is not visible, as to make it so, the controls must be resized and repositioned, so left as an exercise for the reader.
-Another exercise is to implement raster operations as per BitBlt and StretchBlt
-A horizontal bitmap flip is easily done with [SetLayout](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-setlayout) on the DC.
+The purpose of including the groupbox is not only to demonstrate fit for purpose, but to show that it hides artifacts around the controls while sizing. The groupbox frame is not visible, as to make it so, the controls must be resized and repositioned, so left as an exercise for the reader.
+Another exercise is to implement raster operations as per BitBlt and StretchBlt, and a horizontal bitmap flip is easily coded with [SetLayout](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-setlayout) on the DC.
 Further, [PlgBlt](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-plgblt) can flip a device dependent bitmap on either axis.
-Else use [ScaleTransform](https://docs.microsoft.com/en-us/windows/win32/api/gdiplusgraphics/nf-gdiplusgraphics-graphics-scaletransform)
-Further development also directs to the processing of controls in other arrangements, which can significantly increase overheads in generation.
+For rotations, use [ScaleTransform](https://docs.microsoft.com/en-us/windows/win32/api/gdiplusgraphics/nf-gdiplusgraphics-graphics-scaletransform)
+Further development also directs to the processing of controls in other arrangements, which can significantly increase overheads in code generation.
 
 ## Wish:
 * Want an END_SCROLL event.
 
 ## Issues to be logged: 
-* The double digits in the buddy control may arrange vertically in the sizing.
+* Double digits in the buddy control can arrange vertically in the sizing.
 * A 1 pixel seam occurs (rarely) on the RHS of controls after sizing an image, attributable to some kind of round-off error.
-* Changes in SetScrollInfo may cause controls/DC invalidation, depending on class redraw styles.
+* Changes in SetScrollInfo may cause controls/DC invalidation, depending on class redraw styles. (Fixed)
+* Without the groupbox option, artifacts form around the controls when sizing.
+* For larger Paint Mult, sizing out images causes flicker on the right of the form, in accordance with the slower rate of painting.
 
 
 ## Related links:
@@ -44,3 +45,4 @@ Further development also directs to the processing of controls in other arrangem
 * https://docs.microsoft.com/en-us/windows/win32/wic/-wic-api windows imaging
 * https://www.autohotkey.com/boards/viewtopic.php?t=77668
 * Bitmap Headers: https://docs.microsoft.com/en-us/windows/win32/gdi/bitmap-header-types
+* https://www.codeproject.com/Articles/2078/Guide-to-WIN32-Paint-for-Intermediates
