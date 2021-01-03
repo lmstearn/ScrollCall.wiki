@@ -35,10 +35,9 @@ Further development also directs to the processing of controls in other arrangem
 
 ## Issues to be logged: 
 * Double digits in the buddy control can arrange vertically in the sizing.
-* A 1 pixel seam occurs (rarely) on the RHS of controls after sizing an image, attributable to some kind of round-off error.
+* A 1-2 pixel seam occurs (rarely) on the RHS of controls after sizing an image, and then scrolling the image vertically. Attributable to some kind of round-off error, perhaps.
 * Changes in SetScrollInfo may cause controls/DC invalidation, depending on class redraw styles. (Fixed)
-* Without the groupbox option, artifacts form around the controls when sizing.
-* For larger _Paint Mult_, sizing out images causes flicker on the right of the form, in accordance with the slower rate of painting. To ameliorate, the obvious hack is to, after each paint, copy the RHS strip of the image of approximate width of projected sizing, and tack it on the right of the image.
+* For larger values of _Paint Mult_, sizing an image larger horizontally causes flicker on the right of the form, in accordance with the slower rate of painting. To ameliorate, the obvious hack is to, after each paint, copy the RHS strip of the image of approximate width of projected sizing, and tack it on the right of the image.
 
 
 ## Related links:
