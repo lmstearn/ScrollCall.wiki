@@ -38,7 +38,7 @@ Further development also directs to the processing of controls in other arrangem
 * A 1-2 pixel seam occurs (rarely) on the RHS of controls after sizing an image, and then scrolling the image vertically. Attributable to some kind of round-off error, perhaps.
 * Changes in SetScrollInfo may cause controls/DC invalidation, depending on class redraw styles. (Fixed)
 * For larger values of _Paint Mult_, sizing an image larger horizontally causes flicker on the right of the form, in accordance with the slower rate of painting. To ameliorate, the obvious hack is to, after each paint, copy the RHS strip of the image of approximate width of projected sizing, and tack it on the right of the image.
-
+* During a horizontal drag-in and drag-out of the screenshot in a window that is wider than the original, the screenshot bounces to larger width on the dragout, leaving a white space margin to the right of the controls. 
 
 ## Related links:
 
