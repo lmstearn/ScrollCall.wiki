@@ -12,8 +12,12 @@ This is a basic Gui test program that demonstrates how controls and images are s
 * Right click for system snapshot of view in default or monitor attached to desktop.
 * Double-click to print the visible part of the client window to the Device Context, and back to the client window. (experimental).
 * ScrollCall temporarily turns on SPI_SETDRAGFULLWINDOWS for the testing of the visual effects of dragging, turned off when quitting.
+* Compatibility with AeroSnap sizing.
 
 ## Notes:
+
+The system screenshot is compressed to fit on the screen with the controls.
+
 For zero values of _Paint Mult_, we know there is just about one **WM_PAINT** processed for every **WM_SIZE**. For non zero values of Paint Mult, the debug program log outputs the frequency of each, noting that as _Paint Mult_ increases, and the **WM_SIZE** hits decrease. For the sake of convenience, (a cool term for glossing over somewhat dubious programming practice), the _Paint Mult_ variable has a dual purpose of both limiting _capCallFrmResize_ reset and the **WM_SIZE** timer period.
 
 If the default gui of ScrollCall was to be created with CS_HREDRAW and CS_VREDRAW styles, the frequency of window invalidation will increase as _Paint Mult_ increases.
@@ -33,12 +37,8 @@ Further development also directs to the processing of controls in other arrangem
 ## Wish:
 * Want an END_SCROLL event.
 
-## Issues to be logged: 
-* Double digits in the buddy control can arrange vertically in the sizing.
-* A 1-2 pixel seam occurs (rarely) on the RHS of controls after sizing an image, and then scrolling the image vertically. Attributable to some kind of round-off error, perhaps.
-* Changes in SetScrollInfo may cause controls/DC invalidation, depending on class redraw styles. (Fixed)
-* For larger values of _Paint Mult_, sizing an image larger horizontally causes flicker on the right of the form, in accordance with the slower rate of painting. To ameliorate, the obvious hack is to, after each paint, copy the RHS strip of the image of approximate width of projected sizing, and tack it on the right of the image.
-* During a horizontal drag-in and drag-out of the screenshot in a window that is wider than the original, the screenshot bounces to larger width on the dragout, leaving a white space margin to the right of the controls. 
+## Issue to be logged: 
+* (Rare): During a horizontal drag-in and drag-out of the screenshot in a window that is wider than the original, the screenshot may bounce to larger width on the dragout, leaving a white space margin to the right of the controls.
 
 ## Related links:
 
