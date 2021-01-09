@@ -25,7 +25,7 @@ If the default gui of ScrollCall was to be created with CS_HREDRAW and CS_VREDRA
 ScrollCall will check for a multi-monitor setup, but is tested with the primary monitor only. The painting of the images is directed to the
 primary monitor, so that if any part of ScrollCall is moved off-screen, a tooltip warns that part of the form will not be painted.
 
-If [AeroSnap](https://superuser.com/a/860636/369805) is enabled, a window snapped horizontally or vertically is a SIZE_RESTORED window, but behaves as if it is maximized in the set orientation.
+If [AeroSnap](https://superuser.com/a/860636/369805) is enabled, a window snapped horizontally or vertically is a SIZE_RESTORED window, but behaves as if it is maximized in the set orientation. As ScrollCall actually implements its own basic iteration of double click snap sizing for its window, some of the more finer points of native snap sizing go begging.
 
 The purpose of including the groupbox is not only to demonstrate fit for purpose, but to show that it hides artifacts around the controls created during the sizing. The groupbox frame is not visible, as to make it so, the controls must be resized and repositioned, so left as an exercise for the reader.
 
