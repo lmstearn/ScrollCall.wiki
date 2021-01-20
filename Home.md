@@ -10,13 +10,13 @@ This is a basic Gui test program that demonstrates how controls and images are s
 * Checkbox to stretch rather than scroll the image.
 * Label "_Paint Mult_" with UpDown and Buddy to increase the wait times of **WM_SIZE** during sizing.
 * Right click for system snapshot of view in default or monitor attached to desktop.
-* Double-click to print the visible part of the client window to the DC, and back to the client window. (experimental).
+* Double-click to print the visible part of the (mostly empty) client window to the DC, and back to the client window. (experimental).
 * ScrollCall temporarily turns on SPI_SETDRAGFULLWINDOWS for the testing of the visual effects of dragging, turned off when quitting.
 * Compatibility with AeroSnap sizing.
 
 ## Notes:
 
-As ScrollCall is designed for handling on the current (usually default) monitor, the system screenshot is compressed to fit on the screen with the controls. A tooltip notification also pops up when a windows is (partially) placed outside the monitor.
+As ScrollCall is designed to operate within the dimensions of the current (usually default) monitor, the system screenshot is compressed to fit on the screen with the controls. A tooltip notification also pops up when a windows is (partially) placed outside the monitor. Also, as ScrollCall does not save the system screenshot when it was taken, a size or maximize operation will show an updated image.
 
 For zero values of _Paint Mult_, we know there is just about one **WM_PAINT** processed for every **WM_SIZE**. For non zero values of Paint Mult, the debug program log outputs the frequency of each, noting that as _Paint Mult_ increases, and the **WM_SIZE** hits decrease. For the sake of convenience, (a cool term for glossing over somewhat dubious programming practice), the _Paint Mult_ variable has a dual purpose of both limiting _capCallFrmResize_ reset and the **WM_SIZE** timer period.
 
