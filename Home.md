@@ -18,7 +18,7 @@ This is a basic Gui test program that demonstrates how controls and images are s
 
 As ScrollCall is designed to operate within the dimensions of the current (usually default) monitor, the system screenshot is compressed to fit on the screen with the controls. A tooltip notification also pops up when a windows is (partially) placed outside the monitor. Also, as ScrollCall does not save the system screenshot when it was taken, a size or maximize operation will show an updated image.
 
-For zero values of _Paint Mult_, we know there is just about one **WM_PAINT** processed for every **WM_SIZE**. For non zero values of Paint Mult, the debug program log outputs the frequency of each, noting that as _Paint Mult_ increases, and the **WM_SIZE** hits decrease. For the sake of convenience, (a cool term for glossing over somewhat dubious programming practice), the _Paint Mult_ variable has a dual purpose of both limiting _capCallFrmResize_ reset and the **WM_SIZE** timer period.
+For zero values of _Paint Mult_, we know there is just about one **WM_PAINT** processed for every **WM_SIZE**. For non zero values of _Paint Mult_, the debug program log outputs the frequency of each, noting that as _Paint Mult_ increases, and the **WM_SIZE** hits decrease. For the sake of convenience, (a cool term for glossing over somewhat dubious programming practice), the _Paint Mult_ variable has a dual purpose of both limiting _capCallFrmResize_ reset and the **WM_SIZE** timer period.
 
 If the default gui of ScrollCall was to be created with CS_HREDRAW and CS_VREDRAW styles, the frequency of window invalidation will increase as _Paint Mult_ increases.
 
@@ -27,6 +27,9 @@ primary monitor, so that if any part of ScrollCall is moved off-screen, a toolti
 
 If [AeroSnap](https://superuser.com/a/860636/369805) is enabled, a window snapped horizontally or vertically is a SIZE_RESTORED window, but behaves as if it is maximized in the set orientation. As ScrollCall actually implements its own basic iteration of double click snap sizing for its window, some of the more finer points of native snap sizing go begging.
 
+Because there is no inbuilt END_SCROLL event as there is with sizing, an exercise is to implement a listener for scroll time-out when _Paint Mult_ is not zero. For example, if there is no catch of WM_HSCROLL (or WM_VSCROLL) within _Paint Mult_ milliseconds, _and_ there has been no paint of the scrolled window in that period, call **PaintScrolled(...)** to finalise. 
+.
+
 The purpose of including the groupbox is not only to demonstrate fit for purpose, but to show that it hides artifacts around the controls created during the sizing. The groupbox frame is not visible, as to make it so, the controls must be resized and repositioned, so left as an exercise for the reader.
 
 Another exercise is to implement raster operations as per BitBlt and StretchBlt, and a horizontal bitmap flip is easily coded with [SetLayout](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-setlayout) on the DC (Device Context).
@@ -34,8 +37,6 @@ Further, [PlgBlt](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-w
 For rotations, use [ScaleTransform](https://docs.microsoft.com/en-us/windows/win32/api/gdiplusgraphics/nf-gdiplusgraphics-graphics-scaletransform)
 Further development also directs to the processing of controls in other arrangements, which can significantly increase overheads in code generation.
 
-## Wish:
-* Want an END_SCROLL event.
 
 ## Issue to be logged: 
 * (Rare): During a horizontal drag-in and drag-out of the screenshot in a window that is wider than the original, the screenshot may bounce to larger width on the dragout, leaving a white space margin to the right of the controls.
