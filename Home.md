@@ -1,6 +1,6 @@
 Welcome to the ScrollCall wiki!
 
-This is a basic Gui test program that demonstrates how controls and images are scrolled and sized.
+A basic Gui test program that demonstrates how controls and images are sized and scrolled.
 
 ## Features:
 * System scroll bars.
