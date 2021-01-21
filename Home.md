@@ -8,7 +8,7 @@ This is a basic Gui test program that demonstrates how controls and images are s
 * Button to open images on the Device Context (DC).
 * Radio options for choice of window scroll function.
 * Checkbox to stretch rather than scroll the image.
-* Label "_Paint Mult_" with UpDown and Buddy to increase the wait times of **WM_SIZE** during sizing, thus reduced WM_PAINT processing.
+* Label "_Paint Mult_" with UpDown and Buddy to increase the wait times of **WM_SIZE** during sizing, thus reduced **WM_PAINT** processing.
 * Right click for system snapshot of view in default or monitor attached to desktop.
 * Double-click to print the visible part of the (mostly empty) client window to the DC, and back to the client window. (experimental).
 * ScrollCall temporarily turns on SPI_SETDRAGFULLWINDOWS for the testing of the visual effects of dragging, turned off when quitting.
@@ -27,7 +27,7 @@ primary monitor, so that if any part of ScrollCall is moved off-screen, a toolti
 
 If [AeroSnap](https://superuser.com/a/860636/369805) is enabled, a window snapped horizontally or vertically is a SIZE_RESTORED window, but behaves as if it is maximized in the set orientation. As ScrollCall actually implements its own basic iteration of double click snap sizing for its window, some of the more finer points of native snap sizing go begging.
 
-Because there is no inbuilt END_SCROLL event as there is with sizing, an exercise is to implement a listener for scroll time-out when _Paint Mult_ is not zero. For example, if there is no catch of WM_HSCROLL (or WM_VSCROLL) within _Paint Mult_ milliseconds, _and_ there has been no paint of the scrolled window in that period, call **PaintScrolled(...)** to finalise. 
+Because there is no inbuilt END_SCROLL event as there is with sizing, an exercise is to implement a listener for scroll time-out when _Paint Mult_ is not zero. For example, if there is no catch of **WM_HSCROLL** (or **WM_VSCROLL**) within _Paint Mult_ milliseconds, _and_ there has been no paint of the scrolled window in that period, call **PaintScrolled(...)** to finalise. 
 .
 
 The purpose of including the groupbox is not only to demonstrate fit for purpose, but to show that it hides artifacts around the controls created during the sizing. The groupbox frame is not visible, as to make it so, the controls must be resized and repositioned, so left as an exercise for the reader.
