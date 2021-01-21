@@ -10,7 +10,7 @@ This is a basic Gui test program that demonstrates how controls and images are s
 * Checkbox to stretch rather than scroll the image.
 * Label "_Paint Mult_" with UpDown and Buddy to increase the wait times of **WM_SIZE** during sizing, thus reduced **WM_PAINT** processing.
 * Right click for system snapshot of view in default or monitor attached to desktop.
-* Double-click to print the visible part of the (mostly empty) client window to the DC, and back to the client window. (experimental).
+* Double-click to print the visible part of the (mostly empty) client window to the DC, and back to the client window (experimental).
 * ScrollCall temporarily turns on SPI_SETDRAGFULLWINDOWS for the testing of the visual effects of dragging, turned off when quitting.
 * Compatibility with AeroSnap sizing.
 
