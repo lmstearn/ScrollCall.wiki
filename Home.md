@@ -14,7 +14,7 @@ A basic Gui test program that demonstrates how controls and images are sized and
 * ScrollCall temporarily turns on SPI_SETDRAGFULLWINDOWS for the testing of the visual effects of dragging, turned off when quitting.
 * Compatibility with AeroSnap sizing.
 
-## Notes:
+## [Notes](#notes):
 
 As ScrollCall is designed to operate within the dimensions of the current (usually default) monitor, the system screenshot is compressed to fit on the screen with the controls. A tooltip notification also pops up when a windows is (partially) placed outside the monitor. Also, as ScrollCall does not save the system screenshot when it was taken, a size or maximize operation will show an updated image.
 
