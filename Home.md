@@ -27,15 +27,15 @@ primary monitor, so that if any part of ScrollCall is moved off-screen, a toolti
 
 If [AeroSnap](https://superuser.com/a/860636/369805) is enabled, a window snapped horizontally or vertically is a SIZE_RESTORED window, but behaves as if it is maximized in the set orientation. As ScrollCall actually implements its own basic iteration of double click snap sizing for its window, some of the more finer points of native snap sizing go begging.
 
-Because there is no inbuilt END_SCROLL event as there is with sizing, an exercise is to implement a listener for scroll time-out when _Paint Mult_ is not zero. For example, if there is no catch of **WM_HSCROLL** (or **WM_VSCROLL**) within _Paint Mult_ milliseconds, _and_ there has been no paint of the scrolled window in that period, call **PaintScrolled(...)** to finalise. 
-.
+Because there is no inbuilt END_SCROLL event as there is with sizing, an exercise is to implement a listener for scroll time-out when _Paint Mult_ is not zero. For example, if there is no catch of **WM_HSCROLL** (or **WM_VSCROLL**) within _Paint Mult_ milliseconds, _and_ there has been no paint of the scrolled window in that period, implement and call a custom function **PaintScrolled(...)** to finalise.
 
 The purpose of including the groupbox is not only to demonstrate fit for purpose, but to show that it hides artifacts around the controls created during the sizing. The groupbox frame is not visible, as to make it so, the controls must be resized and repositioned, so left as an exercise for the reader.
 
 Another exercise is to implement raster operations as per BitBlt and StretchBlt, and a horizontal bitmap flip is easily coded with [SetLayout](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-setlayout) on the DC (Device Context).
 Further, [PlgBlt](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-plgblt) can flip a device dependent bitmap on either axis.
 For rotations, use [ScaleTransform](https://docs.microsoft.com/en-us/windows/win32/api/gdiplusgraphics/nf-gdiplusgraphics-graphics-scaletransform).
-Further development also directs to the processing of controls in other arrangements, which can significantly increase overheads in code generation.
+
+Further development also directs to the processing of controls in other arrangements, which can significantly increase overheads in code generation. Further complications for the code designer may arise when considering the use of non-rectangular [regions](https://docs.microsoft.com/en-us/windows/win32/gdi/regions) that contain controls.
 
 
 ## Issue to be logged: 
