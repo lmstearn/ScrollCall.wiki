@@ -18,7 +18,7 @@ A basic Gui test program that demonstrates how controls and images are sized and
 
 As ScrollCall is designed to operate within the dimensions of the current (usually default) monitor, the system screenshot is compressed to fit on the screen with the controls. A tooltip notification also pops up when a windows is (partially) placed outside the monitor. Also, as ScrollCall does not save the system screenshot when it was taken, a size or maximize operation will show an updated image.
 
-For zero values of _Paint Mult_, we know there is just about one **WM_PAINT** processed for every **WM_SIZE**. For non zero values of _Paint Mult_, the debug program log outputs the frequency of each, noting that as _Paint Mult_ increases, and the **WM_SIZE** hits decrease. For the sake of convenience, (a cool term for glossing over somewhat dubious programming practice), the _Paint Mult_ variable has a dual purpose of both limiting _capCallFrmResize_ reset and the **WM_SIZE** timer period.
+For zero values of _Paint Mult_, we know there is just about one **WM_PAINT** processed for every **WM_SIZE**. For non zero values of _Paint Mult_, the debug program log outputs the frequency of each event, noting that as _Paint Mult_ increases, the **WM_SIZE** hits decrease. For the sake of convenience, (a cool term for glossing over somewhat dubious programming practice), the _Paint Mult_ variable has a dual purpose of both limiting _capCallFrmResize_ timer reset count and the intervals for **WM_SIZE** processing.
 
 If the default gui of ScrollCall was to be created with CS_HREDRAW and CS_VREDRAW styles, the frequency of window invalidation will increase as _Paint Mult_ increases.
 
