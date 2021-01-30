@@ -29,7 +29,7 @@ If [AeroSnap](https://superuser.com/a/860636/369805) is enabled, a window snappe
 
 Because there is no inbuilt END_SCROLL event as there is with sizing, an exercise is to implement a listener for scroll time-out when _Paint Mult_ is not zero. For example, if there is no catch of **WM_HSCROLL** (or **WM_VSCROLL**) within _Paint Mult_ milliseconds, _and_ there has been no paint of the scrolled window in that period, implement and call a custom function **PaintScrolled(...)** to finalise.
 
-The purpose of including the groupbox is not only to demonstrate fit for purpose, but to show that it hides artifacts around the controls created during the sizing. The groupbox frame is not visible, as to make it so, the controls must be resized and repositioned, so left as an exercise for the reader.
+The inclusion of the groupbox is not only to demonstrate fit for purpose, but to show that it hides artifacts around the controls created during the sizing. The groupbox frame is not visible, as to make it so, the controls within it must be resized and repositioned, so left as an exercise for the reader.
 
 Another exercise is to implement raster operations as per BitBlt and StretchBlt, and a horizontal bitmap flip is easily coded with [SetLayout](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-setlayout) on the DC (Device Context).
 Further, [PlgBlt](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-plgblt) can flip a device dependent bitmap on either axis.
