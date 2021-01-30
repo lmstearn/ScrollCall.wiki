@@ -45,7 +45,7 @@ Further development also directs to the processing of controls in other arrangem
 
 * Microsoft for their solid documentation resource
 * StackOverflow for Q & A
-* [deathssoul](https://github.com/deathssoul) for untiring his help in testing.
+* [deathssoul](https://github.com/deathssoul) for his untiring help in testing.
 
 
 ## Related links:
