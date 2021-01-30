@@ -41,6 +41,13 @@ Further development also directs to the processing of controls in other arrangem
 ## Issue to be logged: 
 * (Rare): During a horizontal drag-in and drag-out of the screenshot in a window that is wider than the original, the screenshot may bounce to larger width on the dragout, leaving a white space margin to the right of the controls.
 
+## Credits:
+
+* Microsoft for their solid documentation resource
+* StackOverflow for Q & A
+* [deathssoul](https://github.com/deathssoul) for untiring his help in testing.
+
+
 ## Related links:
 
 * https://www.codeproject.com/Articles/6029/Controlling-scrolling-with-the-API
