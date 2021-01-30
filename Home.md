@@ -35,7 +35,7 @@ Another exercise is to implement raster operations as per BitBlt and StretchBlt,
 Further, [PlgBlt](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-plgblt) can flip a device dependent bitmap on either axis.
 For rotations, use [ScaleTransform](https://docs.microsoft.com/en-us/windows/win32/api/gdiplusgraphics/nf-gdiplusgraphics-graphics-scaletransform).
 
-Further development also directs to the processing of controls in other arrangements, which can significantly increase overheads in code generation. Further complications for the code designer may arise when considering the use of non-rectangular [regions](https://docs.microsoft.com/en-us/windows/win32/gdi/regions) that contain controls.
+Future development may also be directed to the processing of controls in other arrangements, which can significantly increase overheads in code generation. Additionally, further complications for the code designer arise when considering the use of non-rectangular [regions](https://docs.microsoft.com/en-us/windows/win32/gdi/regions) that contain controls.
 
 
 ## Issue to be logged: 
