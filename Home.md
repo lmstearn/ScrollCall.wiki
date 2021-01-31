@@ -2,6 +2,8 @@ Welcome to the ScrollCall wiki!
 
 A basic Gui-centric program that demonstrates how controls and images are sized and scrolled.
 
+![](https://www.codeproject.com/KB/miscctrl/5292776/segfault.JPG)
+
 ## Features:
 * System scroll bars.
 * Optional groupbox.
@@ -49,6 +51,8 @@ Future development may also be directed to the processing of controls in other a
 
 
 ## Related links:
+
+**More ScrollCall information and discussion at [Codeproject](https://www.codeproject.com/Articles/5292776/ScrollCall)!**
 
 * https://www.codeproject.com/Articles/6029/Controlling-scrolling-with-the-API
 * https://github.com/stefankueng/BowPad/blob/main/ext/coolsb/coolscroll.cpp
