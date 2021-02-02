@@ -54,7 +54,7 @@ Future development may also be directed to the processing of controls in other a
 
 **More ScrollCall information and discussion at [Codeproject](https://www.codeproject.com/Articles/5292776/ScrollCall)!**
 
-* The poo, distant nephew of ScrollCall is [PicScroller](https://www.autohotkey.com/boards/viewtopic.php?f=6&t=86418), an AutohotKey script.
+* The poor, distant nephew of ScrollCall is [PicScroller](https://www.autohotkey.com/boards/viewtopic.php?f=6&t=86418), an AutohotKey script.
 * https://www.codeproject.com/Articles/6029/Controlling-scrolling-with-the-API
 * https://github.com/stefankueng/BowPad/blob/main/ext/coolsb/coolscroll.cpp
 * https://stuff.mit.edu/afs/sipb/project/wine/src/wine-0.9.37/dlls/comctl32/tests/updown.c
