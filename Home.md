@@ -50,7 +50,7 @@ Future development may also be directed to the processing of controls in other a
 * [deathssoul](https://github.com/deathssoul) for his untiring help in testing.
 
 
-## [Related links](#Related links):
+## [Related_links](#Related_links):
 
 **More ScrollCall information and discussion at [Codeproject](https://www.codeproject.com/Articles/5292776/ScrollCall)!**
 
