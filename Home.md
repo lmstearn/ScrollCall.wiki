@@ -4,7 +4,7 @@ A basic Gui-centric program that demonstrates how controls and images are sized 
 
 ![segfault.jpg](wiki/Images/segfault.jpg)
 
-## Features:
+## [Features](#Features):
 * System scroll bars.
 * Optional groupbox.
 * Button to open images on the Device Context (DC).
@@ -43,14 +43,14 @@ Future development may also be directed to the processing of controls in other a
 ## Issue to be logged: 
 * (Rare): During a horizontal drag-in and drag-out of the screenshot in a window that is wider than the original, the screenshot may bounce to larger width on the dragout, leaving a white space margin to the right of the controls.
 
-## Credits:
+## [Credits](#Credits):
 
 * Microsoft for their solid documentation resource
 * StackOverflow for Q & A
 * [deathssoul](https://github.com/deathssoul) for his untiring help in testing.
 
 
-## Related links:
+## [Related links](#Related links):
 
 **More ScrollCall information and discussion at [Codeproject](https://www.codeproject.com/Articles/5292776/ScrollCall)!**
 
