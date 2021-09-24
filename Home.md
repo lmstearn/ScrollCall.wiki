@@ -2,7 +2,7 @@ Welcome to the ScrollCall wiki!
 
 A basic Gui-centric program that demonstrates how controls and images are sized and scrolled.
 
-![](https://www.codeproject.com/KB/miscctrl/5292776/segfault.JPG)
+![segfault.jpg](wiki/Images/segfault.jpg)
 
 ## Features:
 * System scroll bars.
@@ -54,10 +54,7 @@ Future development may also be directed to the processing of controls in other a
 
 **More ScrollCall information and discussion at [Codeproject](https://www.codeproject.com/Articles/5292776/ScrollCall)!**
 
-* The poor, distant nephew of ScrollCall is [PicScroller](https://www.autohotkey.com/boards/viewtopic.php?f=6&t=86418), an AutohotKey script [View it](PicScroller/PicScroller.ahk)
-![Alt attribute text Here](wiki/Images/segfault.jpg)
-!['Example Rig Presets'](https://raw.githubusercontent.com/wiki/lmstearn/Images/segfault.jpg)
-!['Example Rig Presets'](https://raw.githubusercontent.com/wiki/lmstearn/PicScroller/PicScroller.ahk)
+* The poor, distant nephew of ScrollCall is [PicScroller](https://www.autohotkey.com/boards/viewtopic.php?f=6&t=86418), an AutohotKey script ([View it](PicScroller/PicScroller.ahk))
 * https://www.codeproject.com/Articles/6029/Controlling-scrolling-with-the-API
 * https://github.com/stefankueng/BowPad/blob/main/ext/coolsb/coolscroll.cpp
 * https://stuff.mit.edu/afs/sipb/project/wine/src/wine-0.9.37/dlls/comctl32/tests/updown.c
