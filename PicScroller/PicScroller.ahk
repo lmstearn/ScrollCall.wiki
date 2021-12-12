@@ -18,21 +18,23 @@ OnScrollTimerFlag := 0
 UpdateScrollBarsTimerFlag := 0
 
 
-HORZRES := 0X8, VERTRES := 0XA, BITSPIXEL := 0XC, PLANES := 0XE
 SRCCOPY = 0x00CC0020
-WS_CLIPCHILDREN := 0x02000000
-CS_HREDRAW := 0X2
-CS_VREDRAW := 0X1
+CS_HREDRAW = 0X2
+CS_VREDRAW = 0X1
+WS_CLIPCHILDREN = 0x02000000
+WS_EX_COMPOSITED = 0x02000000
 WS_EX_STATICEDGE := +e0x20000
-WS_EX_COMPOSITED := 0x02000000
+; The following are "int" in the DLLCall
+WM_HSCROLL := 0x114, WM_VSCROLL := 0x115
+HORZRES := 0X8, VERTRES := 0XA, BITSPIXEL := 0XC, PLANES := 0XE
+
 
 ;ref https://autohotkey.com/board/topic/95930-window-double-buffering-redraw-gdi-avoid-flickering/
 
 ;https://autohotkey.com/board/topic/63262-solveddisable-and-renable-aero/
 ;DllCall("dwmapi\DwmEnableComposition", "uint", !(dwm:=!dwm))
 
-OnMessage(0x114, "OnScroll") ; WM_HSCROLL
-OnMessage(0x115, "OnScroll") ; WM_VSCROLL
+OnMessage(WM_HSCROLL, "OnScroll"), OnMessage(WM_VSCROLL, "OnScroll")
 ;OnMessage(11, "DisableSetRedraw") ; Not used here
 OnMessage(0x000F, "WM_PAINT")
 ;OnMessage(0x14, "WM_ERASEBKGND") 
@@ -598,18 +600,26 @@ ExitApp
 ;PgUp::Click, WheelUp
 ;PgDn::Click, WheelDown
 PgUp::
++PgUp::
 pgUpFlag := 1
 Controlclick, , ahk_id %guiHWND%,,WU, 100
 ;ControlsendRaw, ,{WheelUp}, ahk_id %guiHWND%
 PgDn::
++PgDn::
 	if (!pgUpFlag)
 	{
 	Controlclick, , ahk_id %guiHWND%,,WD, 100
 	;ControlsendRaw, ,{WheelDown}, ahk_id %guiHWND%
 	}
 pgUpFlag := 0
+Home::
+End::
++Home::
++End::
 Up::
 Down::
++Right::
++Left::
 WheelUp::
 WheelDown::
 +WheelUp:: ; + Right Scroll
@@ -625,7 +635,7 @@ return
 
 OnScrollTimer:
 
-OnScroll((InStr(A_ThisHotkey,"Down")? 1: (InStr(A_ThisHotkey,"PgDn")? 3: (InStr(A_ThisHotkey,"PgUp")? 2: 0))), 0, GetKeyState("Shift") ? 0x114 : 0x115, ImageProps.hWnd())
+OnScroll((InStr(A_ThisHotkey,"Down") || InStr(A_ThisHotkey,"Right")? 1: (InStr(A_ThisHotkey,"PgDn")? 3: (InStr(A_ThisHotkey,"PgUp")? 2: (InStr(A_ThisHotkey,"Home")? 6: (InStr(A_ThisHotkey,"End")? 7: 0))))), 0, GetKeyState("Shift") ? 0x114 : 0x115, ImageProps.hWnd())
 OnScrollTimerFlag := 0
 return
 #IfWinActive
@@ -712,11 +722,12 @@ GuiGetSize(thisHWnd, ByRef W, ByRef H)
 
 OnScroll(wParam, lParam, msg, hwnd)
 {
-	static SIF_ALL=0x17, SW_SCROLLCHILDREN = 0x0001, SW_INVALIDATE= 0X2, SW_ERASE= 0X4, SW_SMOOTHSCROLL= 0X10, SCROLL_STEP=10, rectClp := 0, oldAction := 0
+	static SIF_ALL = 0x17, SW_SCROLLCHILDREN = 0x0001, SW_INVALIDATE = 0X2, SW_ERASE = 0X4, SW_SMOOTHSCROLL = 0X10, SCROLL_STEP = 10
+	Static rectClp := 0, oldAction := 0, WM_HSCROLL = 0x114, WM_VSCROLL = 0x115
 	InitScroll := 0
 
 	Critical 
-	bar := (msg=0x115) ; SB_HORZ=0, SB_VERT=1
+	bar := (lParam)?(msg == WM_HSCROLL): (msg == WM_VSCROLL) ; SB_HORZ=0, SB_VERT=1
 
 	VarSetCapacity(si, 28, 0)
 	NumPut(28, si, 0, "uint") ; cbSize
@@ -739,7 +750,8 @@ OnScroll(wParam, lParam, msg, hwnd)
 
 		if ((action != oldAction) && !InitScroll)
 		{
-			if !((action = 0 && oldAction = 2) || (action = 2 && oldAction = 0) || (action = 1 && oldAction = 3) || (action = 3 && oldAction = 1) || action > 3)
+			;Up: 0, Down :1: PgUp: 2, PgDown: 3
+			if !((action == 0 && oldAction == 2) || (action == 2 && oldAction == 0) || (action == 1 && oldAction == 3) || (action == 3 && oldAction == 1) || action > 3)
 			{
 			VarSetCapacity(rectClp, 0)
 			oldAction := Action
@@ -747,50 +759,55 @@ OnScroll(wParam, lParam, msg, hwnd)
 			}
 		}
 
-		if action = 0 ; SB_LINEUP
+		Switch (action)
+		{
+		case 0: ; SB_LINEUP
 		{
 		new_pos -= SCROLL_STEP
 			if (InitScroll)
 			{
 			spr := NumGet(rectClp, 4, "int") + SCROLL_STEP/5
-			NumPut(spr,&rectClp+4, "int")
+			NumPut(spr, &rectClp + 4, "int")
 			}
 		}
-		else if action = 1 ; SB_LINEDOWN
+		case 1: ; SB_LINEDOWN
 		{
 		new_pos += SCROLL_STEP
 			if (InitScroll)
 			{
 			spr := NumGet(rectClp, 12, "int") - SCROLL_STEP/5
-			NumPut(spr,&rectClp+12, "int")
+			NumPut(spr, &rectClp + 12, "int")
 			}
 		}
-		else if action = 2 ; SB_PAGEUP
+		case 2: ; SB_PAGEUP
 		{
 		new_pos -= NumGet(si, 16, "uint")
 			if (InitScroll)
 			{
 			spr := NumGet(rectClp, 4, "int") + NumGet(si, 16, "uint")
-			NumPut(spr,&rectClp+12, "int")
+			NumPut(spr, &rectClp + 12, "int")
 			}
 		}
-		else if action = 3 ; SB_PAGEDOWN
+		case 3: ; SB_PAGEDOWN
 		{
 		new_pos += NumGet(si, 16, "uint")
 			if (InitScroll)
 			{
 			spr := NumGet(rectClp, 12, "int") - NumGet(si, 16, "uint")
-			NumPut(spr,&rectClp+4, "int")
+			NumPut(spr, &rectClp + 4, "int")
 			}
 		}
-		else if (action = 5 || action = 4) ; SB_THUMBTRACK || SB_THUMBPOSITION
+		case 4: ; SB_THUMBTRACK
 		new_pos := wParam>>16
-		else if action = 6 ; SB_TOP
+		case 5: ; SB_THUMBPOSITION
+		new_pos := wParam>>16
+		case 6: ; SB_TOP
 		new_pos := NumGet(si, 8, "int") ; nMin
-		else if action = 7 ; SB_BOTTOM
+		case 7: ; SB_BOTTOM
 		new_pos := NumGet(si, 12, "int") ; nMax
-		else
+		Default:
 		return
+		}
 
 	min := NumGet(si, 8, "int") ; nMin
 	max := NumGet(si, 12, "int") - NumGet(si, 16, "uint") ; nMax-nPage
@@ -800,10 +817,10 @@ OnScroll(wParam, lParam, msg, hwnd)
 	old_pos := NumGet(si, 20, "int") ; nPos
 	;msgbox % old_pos " " new_pos
 	x := y := 0
-		if bar = 0 ; SB_HORZ
-		x := old_pos-new_pos
+		if (bar == 0) ; SB_HORZ
+		x := old_pos - new_pos
 		else
-		y := old_pos-new_pos
+		y := old_pos - new_pos
 
 	oldAction := Action
 	ImageProps.new_pos := new_pos
@@ -819,7 +836,7 @@ OnScroll(wParam, lParam, msg, hwnd)
 	;Note  The ScrollWindow function is provided for backward compatibility. New applications should use the ScrollWindowEx function.
 	; That statement was in 1992 for Win3.1!
 
-		if (action = 5 || action = 4)
+		if (action == 5 || action == 4)
 		{
 			if (ImageProps.ScrollWinEx())
 			{
